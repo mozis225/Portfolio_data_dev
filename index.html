@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Moïse Abotsi — Portfolio</title>
+<meta name="description" content="Portfolio de Saint Moïse Yaovi Abotsi — Data Scientist Junior & Développeur Fullstack, Abidjan, Côte d'Ivoire."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--p:#004D4D;--a:#008080;--h:#40E0D0;--bg:#F0FAFA;--tm:#0d2b2b;--tmu:#4a7070;--tr:0.3s cubic-bezier(0.4,0,0.2,1)}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tm)}
+a{text-decoration:none;color:inherit}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--a);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:var(--h)}
+.rv{opacity:0;transform:translateY(32px);transition:opacity .65s ease,transform .65s ease}
+.rv.vis{opacity:1;transform:translateY(0)}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}.rv.d4{transition-delay:.4s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(30px,20px) scale(1.08)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pdot{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.bg-grid{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(0,128,128,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,128,128,.06) 1px,transparent 1px);background-size:48px 48px}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;animation:drift 12s ease-in-out infinite alternate}
+.orb1{width:500px;height:500px;background:rgba(64,224,208,.10);top:-160px;right:-100px}
+.orb2{width:360px;height:360px;background:rgba(0,128,128,.12);bottom:5%;left:5%;animation-delay:-4s}
+.orb3{width:220px;height:220px;background:rgba(0,77,77,.15);top:50%;left:50%;animation-delay:-8s}
+
+/* NAV */
+header{position:sticky;top:0;z-index:200;background:rgba(240,250,250,0.88);backdrop-filter:blur(18px);border-bottom:1px solid rgba(64,224,208,0.2)}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 64px;display:flex;align-items:center;justify-content:space-between;height:68px}
+.nav-brand{display:flex;align-items:center;gap:12px}
+.nav-logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#004D4D,#40E0D0);display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:.92rem;flex-shrink:0}
+.nav-brand p:first-child{font-weight:800;font-size:.95rem;color:#004D4D}
+.nav-brand p:last-child{font-size:.7rem;color:#4a7070;font-weight:500}
+.desktop-nav{display:flex;align-items:center;gap:6}
+.nav-link{position:relative;padding:8px 16px;border-radius:8px;font-size:.87rem;font-weight:500;color:#4a7070;transition:color .3s,background .3s}
+.nav-link::after{content:'';position:absolute;left:16px;bottom:4px;width:0;height:2px;background:var(--h);border-radius:2px;transition:width var(--tr)}
+.nav-link:hover::after,.nav-link.active::after{width:calc(100% - 32px)}
+.nav-link.active{color:#004D4D;background:rgba(64,224,208,0.12)}
+.nav-link:hover{color:#008080}
+.nav-cta{margin-left:8px;padding:9px 22px;background:linear-gradient(135deg,#004D4D,#008080);color:#fff;border:none;border-radius:10px;font-size:.87rem;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all .3s}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,128,128,.35)}
+.mobile-menu-btn{display:none;align-items:center;justify-content:center;width:40px;height:40px;background:rgba(0,77,77,.07);border:1px solid rgba(64,224,208,.3);border-radius:9px;cursor:pointer}
+.mobile-menu{display:none;border-top:1px solid rgba(64,224,208,.15);background:rgba(240,250,250,.97);padding:12px 24px 20px}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:11px 12px;font-size:.92rem;font-weight:500;color:#4a7070;border-radius:8px}
+
+/* SECTIONS */
+.section-wrap{position:relative;z-index:1}
+.section-inner{max-width:1100px;margin:0 auto;padding:96px 64px}
+.section-label{font-size:.71rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#008080;margin-bottom:10px}
+.section-title{font-size:clamp(2rem,4vw,2.8rem);font-weight:800;color:#004D4D;letter-spacing:-.03em;line-height:1.1;margin-bottom:16px}
+.section-sub{font-size:1rem;color:#4a7070;line-height:1.75;max-width:580px;margin-bottom:56px}
+
+/* HERO */
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;min-height:75vh}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(64,224,208,.12);border:1px solid rgba(64,224,208,.35);border-radius:999px;padding:6px 16px;font-size:.77rem;font-weight:600;color:#008080;margin-bottom:28px}
+.hero-dot{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80;display:inline-block;animation:pdot 2s ease-in-out infinite}
+.hero-title{font-size:clamp(2.8rem,5vw,4rem);font-weight:900;color:#004D4D;letter-spacing:-.04em;line-height:1.05;margin-bottom:18px}
+.hero-title span{background:linear-gradient(135deg,#008080,#40E0D0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:1.15rem;font-weight:500;color:#4a7070;margin-bottom:20px}
+.hero-text{font-size:1rem;color:#4a7070;line-height:1.8;margin-bottom:40px;max-width:480px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:52px}
+.btn-primary{padding:13px 28px;background:linear-gradient(135deg,#004D4D,#008080);color:#fff;border-radius:12px;font-size:.9rem;font-weight:600;display:inline-flex;align-items:center;gap:8px;transition:all .3s;border:none;cursor:pointer;font-family:'Inter',sans-serif}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,128,128,.4)}
+.btn-outline{padding:13px 28px;background:transparent;color:#004D4D;border:1.5px solid rgba(0,77,77,.22);border-radius:12px;font-size:.9rem;font-weight:600;display:inline-flex;align-items:center;gap:8px;transition:all .3s}
+.btn-outline:hover{border-color:#008080;color:#008080;background:rgba(0,128,128,.05)}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stat-card{background:rgba(0,77,77,.05);border:1px solid rgba(64,224,208,.22);border-radius:14px;padding:18px 14px;transition:all .3s;text-align:left}
+.stat-card:hover{border-color:#40E0D0;box-shadow:0 0 20px rgba(64,224,208,.28);transform:translateY(-2px)}
+.stat-num{font-size:1.8rem;font-weight:900;color:#008080;letter-spacing:-.03em;line-height:1}
+.stat-lbl{font-size:.72rem;font-weight:500;color:#4a7070;text-transform:uppercase;letter-spacing:.06em;margin-top:4px}
+
+/* HERO VISUAL CARD */
+.hero-visual{display:flex;justify-content:center}
+.hero-card{position:relative;width:340px;height:400px}
+.card-main{position:absolute;inset:0;background:linear-gradient(145deg,#004D4D 0%,#006666 50%,#008080 100%);border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 32px 80px rgba(0,77,77,.35);overflow:hidden}
+.card-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:32px 32px}
+.avatar-ring{position:relative;width:100px;height:100px;margin-bottom:20px}
+.avatar-spin{position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(#40E0D0,#008080,#004D4D,#40E0D0);animation:spin 6s linear infinite}
+.avatar-inner{position:relative;width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,#006666,#40E0D0);display:flex;align-items:center;justify-content:center;font-size:2.4rem;font-weight:900;color:#fff;border:3px solid #004D4D;z-index:1}
+.card-name{font-weight:800;font-size:1.25rem;color:#fff;letter-spacing:-.02em}
+.card-role{font-size:.8rem;color:rgba(64,224,208,.9);font-weight:500;margin:6px 0 24px}
+.card-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 24px}
+.chip{padding:5px 13px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.85);font-size:.76rem;font-weight:600}
+.badge{position:absolute;background:#fff;border-radius:12px;padding:10px 14px;box-shadow:0 8px 28px rgba(0,77,77,.18);border:1px solid rgba(64,224,208,.3);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.badge-top{top:-16px;right:-20px}
+.badge-bot{bottom:-16px;left:-20px}
+.badge p:first-child{font-size:.72rem;font-weight:700;color:#004D4D;margin:0}
+.badge p:last-child{font-size:.65rem;color:#4a7070;margin:0}
+
+/* TIMELINE */
+.tl{position:relative;padding-left:36px}
+.tl::before{content:'';position:absolute;left:11px;top:8px;bottom:0;width:2px;background:linear-gradient(to bottom,var(--a),transparent)}
+.tl-item{position:relative;margin-bottom:40px}
+.tl-item::before{content:'';position:absolute;left:-29px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--h);border:3px solid var(--bg);box-shadow:0 0 12px rgba(64,224,208,.6)}
+.tl-date{font-size:.74rem;font-weight:700;color:#008080;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.tl-card{background:rgba(0,77,77,.05);border:1px solid rgba(64,224,208,.22);border-radius:16px;padding:24px 28px;transition:all .3s;max-width:680px}
+.tl-card:hover{border-color:rgba(64,224,208,.5);box-shadow:0 8px 32px rgba(0,77,77,.1);transform:translateX(6px)}
+.tl-title{font-size:1.02rem;font-weight:700;color:#004D4D;margin-bottom:4px}
+.tl-org{font-size:.85rem;color:#008080;font-weight:500;margin-bottom:10px}
+.tl-desc{font-size:.88rem;color:#4a7070;line-height:1.68}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.skill-card{background:rgba(0,77,77,.05);border:1px solid rgba(64,224,208,.22);border-radius:16px;padding:28px 26px;transition:all .3s}
+.skill-card:hover{border-color:rgba(64,224,208,.5);box-shadow:0 12px 40px rgba(0,77,77,.12);transform:translateY(-4px)}
+.skill-icon{font-size:1.8rem;margin-bottom:12px}
+.skill-title{font-size:1rem;font-weight:700;color:#004D4D;margin-bottom:18px}
+.tags-wrap{display:flex;flex-wrap:wrap;gap:8px}
+.stag{padding:5px 12px;border-radius:999px;font-size:.77rem;font-weight:500;background:rgba(0,128,128,.1);color:var(--a);border:1px solid rgba(0,128,128,.2);transition:var(--tr)}
+.stag:hover{background:rgba(64,224,208,.18);border-color:var(--h);color:var(--p)}
+
+/* PROJECTS */
+.tabs-wrap{display:flex;gap:4px;background:rgba(0,77,77,.06);border-radius:12px;padding:4px;width:fit-content;margin-bottom:44px}
+.tab-btn{padding:9px 24px;border:none;border-radius:9px;font-size:.87rem;font-weight:600;cursor:pointer;background:transparent;color:#4a7070;transition:all .3s;font-family:'Inter',sans-serif}
+.tab-btn.active{background:#fff;color:#004D4D;box-shadow:0 2px 12px rgba(0,77,77,.1)}
+.tab-content{display:none}
+.tab-content.active{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;animation:fadeIn .4s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.project-card{background:#fff;border:1px solid rgba(64,224,208,.22);border-radius:16px;padding:28px 24px;display:flex;flex-direction:column;gap:12px;transition:border-color .3s,box-shadow .3s,transform .3s;position:relative;overflow:hidden}
+.project-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--a),var(--h));transform:scaleX(0);transform-origin:left;transition:transform var(--tr)}
+.project-card:hover::before{transform:scaleX(1)}
+.project-card:hover{border-color:rgba(64,224,208,.55);box-shadow:0 12px 40px rgba(0,77,77,.13);transform:translateY(-5px)}
+.project-icon{width:48px;height:48px;border-radius:12px;background:rgba(64,224,208,.12);display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+.project-title{font-weight:700;font-size:1rem;color:#004D4D}
+.project-desc{font-size:.86rem;color:#4a7070;line-height:1.65;flex:1}
+.project-tags{display:flex;flex-wrap:wrap;gap:6px}
+.ptag{padding:3px 10px;border-radius:999px;font-size:.73rem;font-weight:600;background:rgba(0,77,77,.07);color:#004D4D}
+.project-link{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:600;color:#008080;margin-top:4px;transition:color .3s}
+.project-link:hover{color:#004D4D}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:48px;align-items:start}
+.contact-info{display:flex;flex-direction:column;gap:14px}
+.contact-info-title{font-size:1.2rem;font-weight:800;color:#004D4D;margin-bottom:4px}
+.contact-info-sub{font-size:.9rem;color:#4a7070;line-height:1.75;margin-bottom:8px}
+.contact-item{display:flex;align-items:center;gap:14px;padding:14px 18px;background:rgba(0,77,77,.05);border:1px solid rgba(64,224,208,.22);border-radius:12px;transition:all .3s}
+.contact-item:hover{border-color:rgba(64,224,208,.5);transform:translateX(4px)}
+.ci-icon{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#004D4D,#008080);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.ci-lbl{font-size:.71rem;color:#4a7070;text-transform:uppercase;letter-spacing:.08em;font-weight:600;margin-bottom:2px}
+.ci-val{font-size:.88rem;color:#004D4D;font-weight:500}
+.social-links{display:flex;gap:10px;margin-top:6px}
+.social-link{width:42px;height:42px;border-radius:10px;background:rgba(64,224,208,.1);border:1px solid rgba(64,224,208,.25);color:#008080;display:flex;align-items:center;justify-content:center;transition:all .3s}
+.social-link:hover{background:rgba(64,224,208,.22);border-color:#40E0D0;transform:translateY(-2px);box-shadow:0 0 20px rgba(64,224,208,.3)}
+.form-wrap{background:#fff;border:1px solid rgba(64,224,208,.22);border-radius:20px;padding:40px 36px;box-shadow:0 16px 60px rgba(0,77,77,.1)}
+.form-title{font-size:1.1rem;font-weight:700;color:#004D4D;margin-bottom:28px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+.form-group{margin-bottom:20px}
+.form-label{display:block;font-size:.75rem;font-weight:600;color:#4a7070;letter-spacing:.06em;text-transform:uppercase;margin-bottom:7px}
+.form-input{width:100%;padding:12px 16px;border:1.5px solid rgba(0,77,77,.15);border-radius:10px;font-family:'Inter',sans-serif;font-size:.9rem;color:#0d2b2b;background:#F0FAFA;transition:all .3s;outline:none}
+.form-input:focus{border-color:var(--a);box-shadow:0 0 0 3px rgba(0,128,128,.1);background:#fff}
+.form-submit{width:100%;padding:15px;background:linear-gradient(135deg,#004D4D,#008080);color:#fff;border:none;border-radius:12px;font-size:.92rem;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:all .3s}
+.form-submit:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,128,128,.4)}
+
+/* FLOATING */
+.floating-btn{position:fixed;bottom:32px;right:36px;z-index:300;display:flex;align-items:center;gap:10px;padding:13px 22px;background:linear-gradient(135deg,#004D4D,#008080);color:#fff;border-radius:999px;font-family:'Inter',sans-serif;font-size:.87rem;font-weight:700;cursor:pointer;box-shadow:0 6px 28px rgba(0,128,128,.45);transition:box-shadow .3s;animation:flt 3s ease-in-out infinite}
+.floating-btn:hover{box-shadow:0 12px 36px rgba(0,128,128,.55);animation-play-state:paused}
+.floating-dot{width:9px;height:9px;border-radius:50%;background:#40E0D0;box-shadow:0 0 8px #40E0D0;animation:pdot 2s ease-in-out infinite;flex-shrink:0}
+footer{position:relative;z-index:1;text-align:center;padding:32px 24px;border-top:1px solid rgba(64,224,208,.15)}
+footer p{font-size:.8rem;color:#4a7070}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .desktop-nav{display:none}
+  .mobile-menu-btn{display:flex}
+  .nav-inner{padding:0 24px}
+  .section-inner{padding:64px 24px}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-visual{display:none}
+  .contact-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .floating-btn span:last-child{display:none}
+  .floating-btn{padding:14px}
+}
+</style>
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="orb orb1" aria-hidden="true"></div>
+<div class="orb orb2" aria-hidden="true"></div>
+<div class="orb orb3" aria-hidden="true"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="nav-inner">
+    <a href="#hero" class="nav-brand">
+      <div class="nav-logo">MA</div>
+      <div>
+        <p>Moïse Abotsi</p>
+        <p>Data Scientist &amp; Développeur</p>
+      </div>
+    </a>
+    <nav class="desktop-nav">
+      <a href="#hero" class="nav-link active" data-nav="hero">À propos</a>
+      <a href="#resume" class="nav-link" data-nav="resume">Parcours</a>
+      <a href="#skills" class="nav-link" data-nav="skills">Compétences</a>
+      <a href="#projects" class="nav-link" data-nav="projects">Projets</a>
+      <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
+      <a href="CV_MOISE_ABOTSI_DATA_IA.pdf" target="_blank" download class="nav-cta" style="background:transparent;color:#004D4D;border:1.5px solid rgba(0,77,77,.22);margin-right:4px">Mon CV</a>
+      <a href="https://wa.me/2250160827875" target="_blank" class="nav-cta">Me contacter</a>
+    </nav>
+    <button class="mobile-menu-btn" onclick="toggleMenu()" aria-label="Menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#004D4D" stroke-width="2.5" stroke-linecap="round">
+        <path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>
+      </svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#hero" onclick="toggleMenu()">À propos</a>
+    <a href="#resume" onclick="toggleMenu()">Parcours</a>
+    <a href="#skills" onclick="toggleMenu()">Compétences</a>
+    <a href="#projects" onclick="toggleMenu()">Projets</a>
+    <a href="#contact" onclick="toggleMenu()">Contact</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="section-wrap" id="hero" data-sid="hero">
+  <div class="section-inner" style="padding-top:80px">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-badge rv">
+          <span class="hero-dot"></span>
+          Disponible pour de nouvelles opportunités
+        </div>
+        <h1 class="hero-title rv d1">Bonjour, je suis<br><span>Moïse Abotsi</span></h1>
+        <p class="hero-sub rv d2">Data Scientist Junior &amp; Développeur Fullstack</p>
+        <p class="hero-text rv d3">Formé en Mathématiques &amp; Informatique à l'Université Félix Houphouët-Boigny et en Data &amp; IA chez Epitech Abidjan. Je transforme les données brutes en décisions claires et construis des applications web performantes.</p>
+        <div class="hero-btns rv d4">
+          <a href="#projects" class="btn-primary">
+            Voir mes projets
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="https://wa.me/2250160827875" target="_blank" class="btn-outline">Me contacter</a>
+        </div>
+        <div class="stats-grid rv d4">
+          <div class="stat-card"><div class="stat-num">8+</div><div class="stat-lbl">Projets réalisés</div></div>
+          <div class="stat-card"><div class="stat-num">10+</div><div class="stat-lbl">Technologies</div></div>
+          <div class="stat-card"><div class="stat-num">2</div><div class="stat-lbl">Spécialités</div></div>
+        </div>
+      </div>
+      <div class="hero-visual rv d2">
+        <div class="hero-card">
+          <div class="card-main">
+            <div class="card-grid"></div>
+            <div class="avatar-ring">
+              <div class="avatar-spin"></div>
+              <div class="avatar-inner">MA</div>
+            </div>
+            <p class="card-name">Moïse Abotsi</p>
+            <p class="card-role">Data Scientist &amp; Dev Fullstack</p>
+            <div class="card-chips">
+              <span class="chip">Python</span><span class="chip">SQL</span><span class="chip">ML</span>
+              <span class="chip">Laravel</span><span class="chip">Vue.js</span>
+            </div>
+          </div>
+          <div class="badge badge-top">
+            <span style="font-size:1.1rem">🚀</span>
+            <div><p>8+ Projets</p><p>Réalisés</p></div>
+          </div>
+          <div class="badge badge-bot">
+            <span style="font-size:1.1rem">✨</span>
+            <div><p>Disponible</p><p>Stage &amp; Opportunités</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section class="section-wrap" id="resume" data-sid="resume">
+  <div class="section-inner">
+    <p class="section-label rv">Parcours</p>
+    <h2 class="section-title rv d1">Formation &amp; Certifications</h2>
+    <p class="section-sub rv d2">Un parcours alliant bases mathématiques solides et compétences pratiques en Data Science et développement web.</p>
+    <div class="tl">
+      <div class="tl-item rv d1">
+        <p class="tl-date">2023 — Présent</p>
+        <div class="tl-card">
+          <p class="tl-title">Licence Mathématiques &amp; Informatique (2ème année)</p>
+          <p class="tl-org">Université Félix Houphouët-Boigny — Abidjan, Côte d'Ivoire</p>
+          <p class="tl-desc">Formation en mathématiques appliquées, algorithmique, base de données et programmation. Développement d'une rigueur analytique et d'une approche méthodique de la résolution de problèmes.</p>
+        </div>
+      </div>
+      <div class="tl-item rv d2">
+        <p class="tl-date">Janvier 2026 — Juin 2026</p>
+        <div class="tl-card">
+          <p class="tl-title">Formation Data-IA &amp; Développement Web</p>
+          <p class="tl-org">Epitech Abidjan — Côte d'Ivoire</p>
+          <p class="tl-desc">Formation intensive en Machine Learning, Deep Learning, NLP, Big Data et développement web fullstack. Réalisation de projets concrets sous pression avec livraison dans les délais.</p>
+        </div>
+      </div>
+      <div class="tl-item rv d3">
+        <p class="tl-date">2026</p>
+        <div class="tl-card">
+          <p class="tl-title">Certifications Kaggle</p>
+          <p class="tl-org">Kaggle — En ligne</p>
+          <p class="tl-desc">Python · Pandas · Data Visualization · Intro to Machine Learning</p>
+        </div>
+      </div>
+      <div class="tl-item rv d4">
+        <p class="tl-date">Juin 2026</p>
+        <div class="tl-card">
+          <p class="tl-title">Certificat EF SET — Anglais A2 Élémentaire</p>
+          <p class="tl-org">EF SET — cert.efset.org/fr/cLC9Vp</p>
+          <p class="tl-desc">Score 37/100 · Lecture B1 Intermédiaire · Écoute A1 Débutant</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section-wrap" id="skills" data-sid="skills">
+  <div class="section-inner">
+    <p class="section-label rv">Expertise</p>
+    <h2 class="section-title rv d1">Compétences &amp; Technologies</h2>
+    <p class="section-sub rv d2">Un arsenal technique couvrant la Data Science, le Machine Learning et le développement web fullstack moderne.</p>
+    <div class="skills-grid">
+      <div class="skill-card rv d1">
+        <div class="skill-icon">🧠</div>
+        <p class="skill-title">Data Science &amp; ML</p>
+        <div class="tags-wrap">
+          <span class="stag">Python</span><span class="stag">SQL</span><span class="stag">Pandas</span>
+          <span class="stag">Scikit-learn</span><span class="stag">TensorFlow</span><span class="stag">Keras</span>
+          <span class="stag">NLTK</span><span class="stag">Power BI</span><span class="stag">Matplotlib</span>
+        </div>
+      </div>
+      <div class="skill-card rv d2">
+        <div class="skill-icon">💻</div>
+        <p class="skill-title">Développement Web</p>
+        <div class="tags-wrap">
+          <span class="stag">HTML5</span><span class="stag">CSS3</span><span class="stag">JavaScript</span>
+          <span class="stag">Vue.js</span><span class="stag">PHP</span><span class="stag">Laravel</span>
+        </div>
+      </div>
+      <div class="skill-card rv d3">
+        <div class="skill-icon">⚙️</div>
+        <p class="skill-title">Outils &amp; Infrastructure</p>
+        <div class="tags-wrap">
+          <span class="stag">Git</span><span class="stag">GitHub</span><span class="stag">Jupyter</span>
+          <span class="stag">Apache Kafka</span><span class="stag">PostgreSQL</span><span class="stag">MySQL</span>
+          <span class="stag">Excel</span><span class="stag">Azure</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section-wrap" id="projects" data-sid="projects">
+  <div class="section-inner">
+    <p class="section-label rv">Portfolio</p>
+    <h2 class="section-title rv d1">Projets sélectionnés</h2>
+    <p class="section-sub rv d2">Une sélection de projets couvrant la Data Science et le développement web fullstack.</p>
+    <div class="tabs-wrap rv d3">
+      <button class="tab-btn active" onclick="switchTab('dev')">⚙️ Développement</button>
+      <button class="tab-btn" onclick="switchTab('data')">📊 Data Science</button>
+    </div>
+    <div class="tab-content active" id="tab-dev">
+      <div class="project-card">
+        <div class="project-icon">🛒</div>
+        <p class="project-title">Site E-commerce</p>
+        <p class="project-desc">Boutique en ligne complète avec catalogue produits, panier, authentification et gestion des commandes. Interface responsive style Nike.</p>
+        <div class="project-tags"><span class="ptag">HTML5</span><span class="ptag">CSS3</span><span class="ptag">PHP</span><span class="ptag">MySQL</span></div>
+        <a href="https://github.com/mozis225/site-ecommerce" target="_blank" class="project-link">Voir sur GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+      </div>
+      <div class="project-card">
+        <div class="project-icon">📢</div>
+        <p class="project-title">Site d'Annonces</p>
+        <p class="project-desc">Plateforme de publication et gestion d'annonces avec authentification sécurisée et CRUD complet en architecture MVC.</p>
+        <div class="project-tags"><span class="ptag">Laravel</span><span class="ptag">PHP</span><span class="ptag">MySQL</span></div>
+        <a href="https://github.com/mozis225/site-annonces-laravel" target="_blank" class="project-link">Voir sur GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+      </div>
+      <div class="project-card">
+        <div class="project-icon">📱</div>
+        <p class="project-title">Application de Contacts</p>
+        <p class="project-desc">Application web réactive de gestion de contacts avec ajout, modification et suppression en temps réel.</p>
+        <div class="project-tags"><span class="ptag">Vue.js</span><span class="ptag">JavaScript</span></div>
+        <a href="https://github.com/mozis225/app-contacts-vuejs" target="_blank" class="project-link">Voir sur GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+      </div>
+    </div>
+    <div class="tab-content" id="tab-data">
+      <div class="project-card">
+        <div class="project-icon">🧠</div>
+        <p class="project-title">Classification de vêtements — Deep Learning</p>
+        <p class="project-desc">Réseau de neurones dense pour classifier 10 catégories de vêtements sur Fashion-MNIST. Entraînement 30 époques, matrice de confusion.</p>
+        <div class="project-tags"><span class="ptag">Python</span><span class="ptag">TensorFlow</span><span class="ptag">Keras</span><span class="ptag">Scikit-learn</span></div>
+        <a href="https://github.com/mozis225/fashion-mnist-classification" target="_blank" class="project-link">Voir sur GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+      </div>
+      <div class="project-card">
+        <div class="project-icon">📚</div>
+        <p class="project-title">Topic Modeling — NLP sur 52 livres</p>
+        <p class="project-desc">Identification de thèmes et recommandation de livres par similarité cosinus sur 52 œuvres du Project Gutenberg.</p>
+        <div class="project-tags"><span class="ptag">Python</span><span class="ptag">NLTK</span><span class="ptag">Scikit-learn</span><span class="ptag">TF-IDF</span></div>
+        <a href="#" class="project-link">Voir sur GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+      </div>
+      <div class="project-card">
+        <div class="project-icon">🛒</div>
+        <p class="project-title">Analyse exploratoire — Livraison de courses</p>
+        <p class="project-desc">Analyse de 3M+ commandes et 200k utilisateurs pour extraire des insights : heures, produits top, taux de réachat.</p>
+        <div class="project-tags"><span class="ptag">Python</span><span class="ptag">Pandas</span><span class="ptag">Matplotlib</span><span class="ptag">Power BI</span></div>
+        <a href="https://github.com/mozis225/-Analyse_exploratoire_donn-es" target="_blank" class="project-link">Voir sur GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+      </div>
+      <div class="project-card">
+        <div class="project-icon">🐦</div>
+        <p class="project-title">Analyse de sentiments — Movies temps réel</p>
+        <p class="project-desc">Pipeline ML end-to-end : extraction Kafka, classification NLP, stockage PostgreSQL et dashboard Power BI en temps réel.</p>
+        <div class="project-tags"><span class="ptag">Python</span><span class="ptag">Apache Kafka</span><span class="ptag">PostgreSQL</span><span class="ptag">Power BI</span></div>
+        <a href="https://github.com/mozis225/-Analyse_sentiments_Movie" target="_blank" class="project-link">Voir sur GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+      </div>
+      <div class="project-card">
+        <div class="project-icon">🏥</div>
+        <p class="project-title">Prédiction médicale &amp; Big Data — Live Corp</p>
+        <p class="project-desc">Système de prédiction du cancer du sein pour une startup médicale. Collecte RSS, nettoyage des données et déploiement sur Azure.</p>
+        <div class="project-tags"><span class="ptag">Python</span><span class="ptag">Scikit-learn</span><span class="ptag">Azure</span><span class="ptag">Jupyter</span></div>
+        <a href="#" class="project-link">Voir sur GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section-wrap" id="contact" data-sid="contact">
+  <div class="section-inner">
+    <p class="section-label rv">Contactez-moi</p>
+    <h2 class="section-title rv d1">Travaillons ensemble</h2>
+    <p class="section-sub rv d2">Tu as un projet ou tu cherches un profil Data Science ? N'hésite pas à me contacter.</p>
+    <div class="contact-grid">
+      <div class="contact-info rv">
+        <p class="contact-info-title">Informations de contact</p>
+        <p class="contact-info-sub">Que ce soit pour une question ou une proposition — mon inbox est toujours ouvert.</p>
+        <div class="contact-item">
+          <div class="ci-icon">📧</div>
+          <div><p class="ci-lbl">Email</p><p class="ci-val">moiseabotsi912@gmail.com</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">📱</div>
+          <div><p class="ci-lbl">WhatsApp</p><p class="ci-val">+225 01 60 82 78 75</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">📍</div>
+          <div><p class="ci-lbl">Localisation</p><p class="ci-val">Abidjan, Côte d'Ivoire</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">🕐</div>
+          <div><p class="ci-lbl">Temps de réponse</p><p class="ci-val">Moins de 24h</p></div>
+        </div>
+        <a href="CV_MOISE_ABOTSI_DATA_IA.pdf" target="_blank" download class="btn-primary" style="margin-top:8px;justify-content:center">
+          📄 Télécharger mon CV
+        </a>
+        <div class="social-links">
+          <a href="https://www.linkedin.com/in/nobo-saint-mo%C3%AFse-abotsi-70567131b/" target="_blank" class="social-link" title="LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+          <a href="https://github.com/mozis225" target="_blank" class="social-link" title="GitHub">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.866-.013-1.7-2.782.604-3.369-1.341-3.369-1.341-.454-1.155-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836a9.59 9.59 0 0 1 2.504.337c1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="form-wrap rv d2">
+        <p class="form-title">Envoyer un message</p>
+        <form action="https://formspree.io/f/mlgyowva" method="POST">
+          <div class="form-row">
+            <div><label class="form-label">Prénom</label><input type="text" name="prenom" placeholder="Jean" required class="form-input"/></div>
+            <div><label class="form-label">Nom</label><input type="text" name="nom" placeholder="Dupont" required class="form-input"/></div>
+          </div>
+          <div class="form-group"><label class="form-label">Email</label><input type="email" name="email" placeholder="vous@exemple.com" required class="form-input"/></div>
+          <div class="form-group"><label class="form-label">Sujet</label><input type="text" name="sujet" placeholder="Proposition de stage..." class="form-input"/></div>
+          <div class="form-group"><label class="form-label">Message</label><textarea name="message" placeholder="Parlez-moi de votre projet..." required rows="5" class="form-input" style="resize:vertical"></textarea></div>
+          <button type="submit" class="form-submit">Envoyer le message ✈️</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><p>© 2026 Saint Moïse Yaovi Abotsi · Abidjan, Côte d'Ivoire · Rigueur et discipline</p></footer>
+
+<!-- WHATSAPP FLOATING -->
+<div class="wa-popup" id="waPopup">
+  <div class="wa-popup-header">
+    <div class="wa-popup-avatar">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </div>
+    <div class="wa-popup-info">
+      <p class="wa-popup-name">Moïse Abotsi</p>
+      <p class="wa-popup-status">💼 Data Scientist Junior</p>
+    </div>
+    <button class="wa-popup-close" onclick="toggleWaPopup()">✕</button>
+  </div>
+  <div class="wa-popup-body">
+    <p class="wa-popup-greeting">👋 Bonjour ! Comment puis-je vous aider ?</p>
+    <div class="wa-popup-options">
+      <a href="https://wa.me/2250160827875?text=Bonjour%20Mo%C3%AFse%2C%20je%20vous%20contacte%20depuis%20votre%20portfolio." target="_blank" class="wa-option-btn">
+        <div class="wa-option-icon">💬</div>
+        <div>
+          <p class="wa-option-title">M'écrire sur WhatsApp</p>
+          <p class="wa-option-sub">+225 01 60 82 78 75</p>
+        </div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+      <a href="LIEN_COMMUNAUTE_ICI" target="_blank" class="wa-option-btn wa-option-btn--community">
+        <div class="wa-option-icon">👥</div>
+        <div>
+          <p class="wa-option-title">Rejoindre ma communauté</p>
+          <p class="wa-option-sub">Groupe WhatsApp</p>
+        </div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- FLOATING WA BUTTON -->
+<button class="wa-fab" onclick="toggleWaPopup()" id="waFab" aria-label="WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</button>
+
+<style>
+.wa-fab{position:fixed;bottom:32px;right:36px;z-index:400;width:58px;height:58px;border-radius:50%;background:#25D366;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 28px rgba(37,211,102,.45);animation:flt 3s ease-in-out infinite;transition:box-shadow .3s}
+.wa-fab:hover{box-shadow:0 12px 36px rgba(37,211,102,.6);animation-play-state:paused}
+.wa-popup{position:fixed;bottom:104px;right:36px;z-index:399;width:320px;background:#fff;border-radius:20px;box-shadow:0 20px 60px rgba(0,77,77,.2);border:1px solid rgba(64,224,208,.2);overflow:hidden;transform:scale(0.8) translateY(20px);opacity:0;pointer-events:none;transform-origin:bottom right;transition:all .3s cubic-bezier(0.4,0,0.2,1)}
+.wa-popup.open{transform:scale(1) translateY(0);opacity:1;pointer-events:all}
+.wa-popup-header{background:linear-gradient(135deg,#004D4D,#008080);padding:18px 20px;display:flex;align-items:center;gap:12px}
+.wa-popup-avatar{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.wa-popup-info{flex:1}
+.wa-popup-name{font-weight:700;font-size:.95rem;color:#fff;margin:0}
+.wa-popup-status{font-size:.75rem;color:rgba(255,255,255,.8);margin:2px 0 0}
+.wa-popup-close{background:rgba(255,255,255,.15);border:none;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:.8rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s}
+.wa-popup-close:hover{background:rgba(255,255,255,.25)}
+.wa-popup-body{padding:20px}
+.wa-popup-greeting{font-size:.88rem;color:#4a7070;margin-bottom:16px;line-height:1.5}
+.wa-popup-options{display:flex;flex-direction:column;gap:10px}
+.wa-option-btn{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;background:#F0FAFA;border:1px solid rgba(64,224,208,.25);color:#004D4D;text-decoration:none;transition:all .25s}
+.wa-option-btn:hover{border-color:#40E0D0;background:rgba(64,224,208,.1);transform:translateX(3px)}
+.wa-option-btn--community{background:rgba(0,77,77,.05)}
+.wa-option-icon{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#25D366,#128C7E);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.wa-option-title{font-size:.87rem;font-weight:700;color:#004D4D;margin:0}
+.wa-option-sub{font-size:.74rem;color:#4a7070;margin:2px 0 0}
+.wa-option-btn svg{margin-left:auto;color:#008080;flex-shrink:0}
+</style>
+
+<script>
+function toggleWaPopup(){
+  const popup = document.getElementById('waPopup');
+  const fab = document.getElementById('waFab');
+  popup.classList.toggle('open');
+}
+document.addEventListener('click', function(e){
+  const popup = document.getElementById('waPopup');
+  const fab = document.getElementById('waFab');
+  if(!popup.contains(e.target) && !fab.contains(e.target)){
+    popup.classList.remove('open');
+  }
+});
+</script>
+
+<script>
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open')}
+function switchTab(tab){
+  document.querySelectorAll('.tab-btn').forEach((b,i)=>b.classList.toggle('active',(i===0&&tab==='dev')||(i===1&&tab==='data')));
+  document.getElementById('tab-dev').classList.toggle('active',tab==='dev');
+  document.getElementById('tab-data').classList.toggle('active',tab==='data');
+}
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');obs.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+const sObs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){const s=x.target.getAttribute('data-sid');document.querySelectorAll('.nav-link[data-nav]').forEach(l=>l.classList.toggle('active',l.getAttribute('data-nav')===s))}}),{threshold:.3});
+document.querySelectorAll('section[data-sid]').forEach(s=>sObs.observe(s));
+</script>
+</body>
+</html>
